@@ -36,3 +36,11 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t interntrack-api backend/InternTrack.Api
+      - run: docker build -t interntrack-web frontend
